@@ -32,7 +32,8 @@ test('field-action rows keep buttons level with inputs and sector suggestions st
   const css=fs.readFileSync('app/globals.css','utf8');
   const settings=fs.readFileSync('components/tenant/tenant-settings.tsx','utf8');
   const onboarding=fs.readFileSync('app/onboarding/step-1/page.tsx','utf8');
-  assert.match(css,/\.field-action-row>\.button\{block-size:var\(--control-height\)/);
+  // Z18: level by one minimum height and stretch — the button still grows with a wrapped label.
+  assert.match(css,/\.field-action-row>input\{min-inline-size:0;min-block-size:max\(2\.75rem,var\(--touch\)\)/);assert.match(css,/\.field-action-row>\.button\{min-block-size:max\(2\.75rem,var\(--touch\)\);align-self:stretch\}/);
   assert.match(css,/business-sector-input::-webkit-calendar-picker-indicator/);
   // Z8: one grouped sector input (components/tenant/sector-input.tsx) in step 1 and «Настройки → Бизнес».
   const sector=fs.readFileSync('components/tenant/sector-input.tsx','utf8');
