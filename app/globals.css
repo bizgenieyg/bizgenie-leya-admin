@@ -427,3 +427,14 @@ input.business-sector-input::-webkit-list-button{display:none!important}
 .danger-actions,.dialog-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:var(--control-gap)}
 .danger-actions>.button,.dialog-actions>.button{inline-size:100%}
 @media(max-width:39.9375rem){.danger-actions,.dialog-actions{grid-template-columns:1fr}.participation-control{flex-direction:column;align-items:stretch}.participation-control>.button{inline-size:100%}}
+/* Z18 review: every button group, not only the danger and dialog ones. A button never outgrows its block, buttons of
+   one row share one height; on a phone each group is one column of full-width buttons of equal height. The selector
+   is repeated to outrank the older per-screen rules (.owner-rules, .address-question, .settings-stack …) that set
+   flex:0 0 auto and let a long label push the button out of its block. */
+.button{max-inline-size:100%}
+.row-actions.row-actions.row-actions{align-items:stretch}
+.row-actions.row-actions.row-actions>*{min-inline-size:0;max-inline-size:100%}
+@media(max-width:39.9375rem){
+ .row-actions.row-actions.row-actions,.danger-actions.danger-actions,.dialog-actions.dialog-actions{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;inline-size:100%;white-space:normal}
+ .row-actions.row-actions.row-actions>*,.danger-actions.danger-actions>*,.dialog-actions.dialog-actions>*{inline-size:100%;width:100%}
+}
