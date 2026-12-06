@@ -27,3 +27,12 @@ test('human words in three languages; no internal terms',()=>{
   const keys=s=>Object.keys(JSON.parse(/=(\{.*\});/.exec(block.split('\n').find(l=>l.startsWith(`const taskZ22${s}`)))[1]));
   assert.deepEqual(keys('En'),keys('Ru'));assert.deepEqual(keys('He'),keys('Ru'));
 });
+
+test('the text follows the cabinet language; the example shows real names and a sample question',()=>{
+  const ui=readFileSync('components/tenant/followup-settings.tsx','utf8');
+  assert.match(ui,/const text=state\.drafts\[lang\]\?\?state\.approved\[lang\]\?\?state\.defaults\[lang\]/,'derived from the current language, not frozen at load');
+  assert.doesNotMatch(ui,/text:approved\[lang\]/);
+  assert.match(ui,/replaceAll\('\{topic\}',state\.example\.topic\[lang\]/);
+  assert.match(ui,/t\('followupExample'\)/);
+  assert.match(readFileSync('app/api/tenant-settings/route.ts','utf8'),/'followup_example'/);
+});

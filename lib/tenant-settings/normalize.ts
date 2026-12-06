@@ -16,7 +16,7 @@ export function normalizeTenantSettings(value:unknown){const raw=object(value);r
  business_name:typeof raw.business_name==='string'?raw.business_name:'',owner_name:typeof raw.owner_name==='string'?raw.owner_name:'',owner_language:['ru','en','he'].includes(String(raw.owner_language))?raw.owner_language as 'ru'|'en'|'he':'ru',
  // Z6, read-only from the backend: replies by an instruction; three simulator questions per language.
  // Z22: «Напоминать замолчавшим клиентам» and the approved text ({ru,he,en}); the default texts for the editor.
- followup_enabled:raw.followup_enabled===true,followup_text:stringMap(raw.followup_text),followup_text_defaults:stringMap(raw.followup_text_defaults),
+ followup_enabled:raw.followup_enabled===true,followup_text:stringMap(raw.followup_text),followup_text_defaults:stringMap(raw.followup_text_defaults),followup_example:{assistant_name:typeof object(raw.followup_example).assistant_name==='string'?String(object(raw.followup_example).assistant_name):'',business_name:typeof object(raw.followup_example).business_name==='string'?String(object(raw.followup_example).business_name):'',topic:stringMap(object(raw.followup_example).topic)},
  instruction_answers:raw.instruction_answers===true,simulator_suggestions:object(raw.simulator_suggestions),
  messages_per_month:number(raw.messages_per_month,0),voice_minutes_per_month:number(raw.voice_minutes_per_month,0),warning_percent:number(raw.warning_percent,80),plan:typeof raw.plan==='string'?raw.plan:null,
  cabinet_language:['ru','en','he'].includes(String(raw.cabinet_language))?raw.cabinet_language:null,time_zone:typeof raw.time_zone==='string'?raw.time_zone:'Asia/Jerusalem',supported_time_zones:timeZones(raw.supported_time_zones),weekly_schedule:schedule(raw.weekly_schedule),
