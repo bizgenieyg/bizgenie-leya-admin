@@ -8,6 +8,7 @@ import DiscoveryQuestions from './discovery-questions';
 import GreetingTemplates from './greeting-templates';
 import OwnerPhoneSettings,{type OwnerPhone} from './owner-phone-settings';
 import ProfilePanel from './profile-panel';
+import FollowupSettings from './followup-settings';
 import SectorInput from './sector-input';
 import WhatsAppStatus from './whatsapp-status';
 import type {AccountProfile} from '@/lib/auth/profile';
@@ -97,6 +98,7 @@ export default function TenantSettings({profile,section}:{profile:AccountProfile
    <div className="setting-row"><Switch label={t('z9Polish')} checked={draft.polish_owner_answer} onChange={checked=>set('polish_owner_answer',checked)}/><span className="setting-help">{t('z9PolishHelp')}</span></div>
    <div className="setting-row"><div className="setting-inline"><label className="setting-label" htmlFor="settings-auto-resume">{t('z9ResumeBefore')}</label><input id="settings-auto-resume" aria-label={t('z9ResumeLabel')} className="field-control field-number" type="number" inputMode="numeric" min={1} max={48} step={1} value={draft.auto_resume_hours} onChange={e=>set('auto_resume_hours',e.target.value===''?'':Number(e.target.value))}/><span>{t('z9ResumeAfter')}</span></div></div>
    {legacy?<><div className="settings-subsection"><AssistantSettings styleOnly/></div><div className="settings-subsection"><h3>{t('discoveryTitle')}</h3><DiscoveryQuestions/></div><div className="settings-subsection"><h3>{t('greetingTitle')}</h3><GreetingTemplates/></div></>:null}
+   <FollowupSettings/>
   </>)}/>
   <SettingsSectionBoundary render={()=>card('business',<>
    <Row label={t('businessLabel')} htmlFor="settings-business-name"><input id="settings-business-name" className="field-control field-text" dir="auto" maxLength={100} value={draft.business_name} onChange={e=>set('business_name',e.target.value)}/></Row>

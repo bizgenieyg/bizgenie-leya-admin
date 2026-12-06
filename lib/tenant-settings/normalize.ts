@@ -9,11 +9,14 @@ const DEFAULT_TIME_ZONES=['Asia/Jerusalem','Europe/Moscow','Europe/London','Amer
 const hhmm=(value:unknown)=>typeof value==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(value)?value:'';
 const timeZones=(value:unknown)=>Array.from(new Set([...strings(value,[]),...DEFAULT_TIME_ZONES]));
 
+const stringMap=(value:unknown):Record<string,string>=>Object.fromEntries(Object.entries(object(value)).filter(([,v])=>typeof v==='string'))as Record<string,string>;
 export function normalizeTenantSettings(value:unknown){const raw=object(value);return{
  business_sector:typeof raw.business_sector==='string'?raw.business_sector:'',
  // Z8 «Настройки → Бизнес / Ассистент»: names of the business and the owner; the language the assistant writes to the owner in.
  business_name:typeof raw.business_name==='string'?raw.business_name:'',owner_name:typeof raw.owner_name==='string'?raw.owner_name:'',owner_language:['ru','en','he'].includes(String(raw.owner_language))?raw.owner_language as 'ru'|'en'|'he':'ru',
  // Z6, read-only from the backend: replies by an instruction; three simulator questions per language.
+ // Z22: «Напоминать замолчавшим клиентам» and the approved text ({ru,he,en}); the default texts for the editor.
+ followup_enabled:raw.followup_enabled===true,followup_text:stringMap(raw.followup_text),followup_text_defaults:stringMap(raw.followup_text_defaults),
  instruction_answers:raw.instruction_answers===true,simulator_suggestions:object(raw.simulator_suggestions),
  messages_per_month:number(raw.messages_per_month,0),voice_minutes_per_month:number(raw.voice_minutes_per_month,0),warning_percent:number(raw.warning_percent,80),plan:typeof raw.plan==='string'?raw.plan:null,
  cabinet_language:['ru','en','he'].includes(String(raw.cabinet_language))?raw.cabinet_language:null,time_zone:typeof raw.time_zone==='string'?raw.time_zone:'Asia/Jerusalem',supported_time_zones:timeZones(raw.supported_time_zones),weekly_schedule:schedule(raw.weekly_schedule),
