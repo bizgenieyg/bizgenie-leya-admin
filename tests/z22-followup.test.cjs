@@ -36,3 +36,14 @@ test('the text follows the cabinet language; the example shows real names and a 
   assert.match(ui,/t\('followupExample'\)/);
   assert.match(readFileSync('app/api/tenant-settings/route.ts','utf8'),/'followup_example'/);
 });
+
+test('saving the own text in one language does not approve default texts of the other languages',()=>{
+  const ui=readFileSync('components/tenant/followup-settings.tsx','utf8');
+  const line=ui.split('\n').find(l=>l.includes('const followup_text='));
+  assert.ok(line,'followup_text is built');
+  assert.doesNotMatch(line,/state\.defaults/,'defaults must not be saved as approved');
+  // Simulate: nothing approved, owner edits ru only → only ru is saved.
+  const build=new Function('state','edited','lang','text',`return ${line.replace(/^\s*const followup_text=/,'').replace(/;\s*$/,'')};`);
+  const saved=build({enabled:true,approved:{},defaults:{ru:'d',he:'ד',en:'d'}},{ru:'мой {topic}'},'ru','мой {topic}');
+  assert.deepEqual(Object.keys(saved),['ru']);
+});

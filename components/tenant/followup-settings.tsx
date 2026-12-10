@@ -27,7 +27,9 @@ export default function FollowupSettings(){
  async function save(){
   if(!state)return;setStatus('saving');setError('');
   const edited=Object.fromEntries(Object.entries(state.drafts).map(([l,v])=>[l,String(v).trim()]));
-  const followup_text=state.enabled?{...(Object.keys(state.approved).length?state.approved:state.defaults),...edited,[lang]:text.trim()}:state.approved;
+  // Only what the owner saw and saved is approved: the texts approved before, the drafts edited now and the text on
+  // screen. Default texts of other languages are never added — a language without an approved text gets no touch.
+  const followup_text=state.enabled?{...state.approved,...edited,[lang]:text.trim()}:state.approved;
   try{
    const r=await fetch('/api/tenant-settings',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({followup_enabled:state.enabled,followup_text})});
    const body=await r.json().catch(()=>null);if(!r.ok){setError(translatedApiError(t,body,t('followupSaveError')));setStatus('idle');return;}
