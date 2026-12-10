@@ -47,3 +47,7 @@ test('saving the own text in one language does not approve default texts of the 
   const saved=build({enabled:true,approved:{},defaults:{ru:'d',he:'ד',en:'d'}},{ru:'мой {topic}'},'ru','мой {topic}');
   assert.deepEqual(Object.keys(saved),['ru']);
 });
+
+test('Z23: the quality summary day, hour and sample retention are operator settings',()=>{
+  for(const key of['quality_weekly_weekday','quality_weekly_hour','quality_samples_retention_days']){assert.ok(fields.operatorOnly.includes(key),key);assert.ok(!fields.editable.includes(key),key);}
+});

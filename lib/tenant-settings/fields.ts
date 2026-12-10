@@ -27,6 +27,8 @@ export const operatorOnly = [
   // Z22: the sector map size, the weekly «Поняла так…» day and hour, the follow-up timing and limits.
   'sector_map_max_chars', 'sector_weekly_weekday', 'sector_weekly_hour', 'followup_delay_hours', 'followup_max_delay_hours', 'followup_hours_start', 'followup_hours_end',
   'followup_friday_cutoff', 'followup_daily_limit', 'followup_min_gap_minutes', 'followup_client_cooldown_days',
+  // Z23: the weekly dialog quality summary to the operator and how long weak/bad dialog samples are kept.
+  'quality_weekly_weekday', 'quality_weekly_hour', 'quality_samples_retention_days',
   'knowledge_mode', 'fact_duplicate_threshold', 'facts_search_results', 'source_text_max_chars', 'extraction_chunk_chars', 'link_timeout_seconds', 'link_max_bytes', 'link_max_pages', 'audit_max_open_cards',
 ];
 
