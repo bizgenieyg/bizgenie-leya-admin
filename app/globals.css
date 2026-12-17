@@ -441,3 +441,15 @@ input.business-sector-input::-webkit-list-button{display:none!important}
 
 /* Z22 «Напоминать замолчавшим клиентам» */
 .followup-settings .followup-text{inline-size:100%;min-block-size:6.5rem;resize:vertical}
+.public-footer{display:flex;justify-content:center;margin-block-start:1rem}
+.public-footer a,.privacy-languages a{min-block-size:2.75rem;display:inline-flex;align-items:center;padding-inline:.75rem;color:var(--accent);text-underline-offset:.2em}
+.privacy-page{grid-template-rows:auto 1fr;gap:clamp(1.5rem,4vw,3rem)}
+.privacy-page .public-head{flex-wrap:wrap}
+.privacy-languages{display:flex;flex-wrap:wrap;gap:.25rem}
+.privacy-languages a[aria-current="page"]{font-weight:800;background:var(--accent-soft);border-radius:var(--radius-control)}
+.privacy-page .privacy-card{inline-size:min(100%,50rem);margin-block:0;margin-inline:auto;line-height:1.75;overflow-wrap:anywhere;text-align:start}
+.privacy-card h1{line-height:1.25}
+.privacy-card h2{font-size:clamp(1.1rem,3vw,1.3rem);line-height:1.4;margin-block:1.75rem .5rem}
+.privacy-card p{margin-block:.75rem}
+.privacy-updated{color:var(--muted)}
+.privacy-page[lang="he"]{font-family:var(--font-hebrew),var(--font-sans),sans-serif}

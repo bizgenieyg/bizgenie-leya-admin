@@ -42,6 +42,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // /auth/callback and /forgot-password are public and excluded from this matcher.
+  // /privacy, /login, /auth/callback and /forgot-password are public and excluded.
   matcher: ['/admin/:path*', '/onboarding/:path*', '/reset-password/:path*'],
 };
